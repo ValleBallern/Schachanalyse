@@ -1,4 +1,4 @@
-const C='o-03efbdc1ef3a',D='o-d',H={'Cross-Origin-Opener-Policy':'same-origin','Cross-Origin-Embedder-Policy':'require-corp','Cross-Origin-Resource-Policy':'same-origin'};
+const C='o-1484a51ca039',D='o-d',H={'Cross-Origin-Opener-Policy':'same-origin','Cross-Origin-Embedder-Policy':'require-corp','Cross-Origin-Resource-Policy':'same-origin'};
 const wrap=r=>{if(!r||r.status===0)return r;const h=new Headers(r.headers);for(const k in H)h.set(k,H[k]);return new Response(r.body,{status:r.status,statusText:r.statusText,headers:h})};
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('o-')&&k!==C&&k!==D&&k!=='o-e')await caches.delete(k);await self.clients.claim()})()));
